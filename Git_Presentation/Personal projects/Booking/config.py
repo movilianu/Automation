@@ -1,3 +1,5 @@
+import os
+
 url = "www.booking.com"
-username = "movilianu@gmail.com"
-password = "Mp;5#DG51s"
+username = os.environ.get("BOOKING_DEMO_USERNAME", "")
+password = os.environ.get("BOOKING_DEMO_PASSWORD", "")

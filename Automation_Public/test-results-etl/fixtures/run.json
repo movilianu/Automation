@@ -1,0 +1,47 @@
+{
+  "uuid": "palette-11",
+  "name": "Preview pigment swatch",
+  "status": "passed",
+  "start": 1000,
+  "stop": 1450,
+  "attachments": [
+    {
+      "name": "Run note",
+      "source": "run-note.txt"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Open palette",
+      "status": "passed",
+      "start": 1050,
+      "stop": 1150
+    },
+    {
+      "name": "Select indigo",
+      "status": "passed",
+      "start": 1160,
+      "stop": 1440,
+      "steps": [
+        {
+          "name": "Attempt 1",
+          "status": "failed",
+          "start": 1160,
+          "stop": 1250,
+          "attachments": [
+            {
+              "name": "First attempt trace",
+              "source": "first-attempt.txt"
+            }
+          ]
+        },
+        {
+          "name": "Attempt 2",
+          "status": "passed",
+          "start": 1260,
+          "stop": 1430
+        }
+      ]
+    }
+  ]
+}

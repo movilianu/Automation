@@ -1,0 +1,4 @@
+label,elapsed,success
+Load ceramic catalogue,150,true
+Read pigment swatches,330,false
+Load ceramic catalogue,210,true

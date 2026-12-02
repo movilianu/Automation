@@ -1,0 +1,11 @@
+appId: com.android.chrome
+---
+- tapOn: Create transfer
+- assertVisible: Transfer created
+- tapOn:
+    text: View details
+    index: 0
+- tapOn: Advance phase
+- assertVisible: "LANTERN.*"
+- tapOn: Move to next window
+- assertVisible: ".*Next window.*"

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transfer Demo</title>
+  <link rel="stylesheet" href="/trail.css">
+  <script src="/trail.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Transfer Demo</h1>
+    <section id="welcome">
+      <button id="enter">Open sample profile</button>
+    </section>
+    <section id="profile" hidden>
+      <nav aria-label="Profile navigation">
+        <button id="home">Transfers</button><button id="saved">Saved data</button><button id="leave">Sign out</button>
+      </nav>
+      <h2 id="profile-label"></h2>
+      <section id="transfer-list">
+        <form id="create">
+          <label for="route">Transfer route</label>
+          <select id="route"><option>Arch to kiosk</option><option>Kiosk to booth</option><option>Booth to arch</option></select>
+          <button>Create transfer</button>
+        </form>
+        <div id="transfers"></div>
+      </section>
+      <section id="details" hidden></section>
+      <section id="saved-data" hidden></section>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

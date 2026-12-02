@@ -1,0 +1,13 @@
+appId: com.android.chrome
+onFlowStart:
+  - runScript: maestro/setup.js
+onFlowComplete:
+  - runScript: maestro/cleanup.js
+---
+- openLink:
+    link: "http://127.0.0.1:8765/trail?profile=${output.profile}"
+    browser: true
+- runFlow: maestro/sign-in.yaml
+- runFlow: maestro/create-transfer.yaml
+- tapOn: Sign out
+- assertVisible: Open sample profile

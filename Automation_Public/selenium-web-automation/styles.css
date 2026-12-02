@@ -1,0 +1,13 @@
+body { font: 1rem system-ui, sans-serif; margin: 0; color: #233039; background: #eaf0f3; }
+main { max-width: 62rem; margin: auto; padding: 1.5rem; }
+section { margin-top: 1rem; padding: 1rem; border: 1px solid #bbcbd5; border-radius: .5rem; background: white; }
+.kpis { display: flex; flex-wrap: wrap; gap: .75rem; }
+.kpis div { border: 1px solid #bbcbd5; padding: .6rem; min-width: 8rem; }
+dd { font-size: 1.4rem; margin: 0; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: .55rem; border-bottom: 1px solid #bbcbd5; }
+label, button, input, select { font: inherit; margin: .25rem; }
+button, input, select { padding: .45rem; }
+button { cursor: pointer; }
+#chart button { display: flex; justify-content: space-between; gap: 1rem; width: min(100%, 22rem); }
+#chart meter { width: 8rem; }

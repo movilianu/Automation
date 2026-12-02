@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Analytics Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="board.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Studio Analytics Dashboard</h1>
+    <nav><button id="dashboard">Dashboard</button><button id="settings">Segments</button><a href="checkout.html">Sample order</a></nav>
+    <section id="metrics">
+      <h2>Studio performance</h2>
+      <div class="filters">
+        <label for="zone">Studio zone</label>
+        <select id="zone"><option value="all">All zones</option><option value="north">North</option><option value="south">South</option><option value="terrace">Terrace</option></select>
+        <label for="period">Period</label>
+        <select id="period"><option value="all">All periods</option><option>Spring</option><option>Autumn</option></select>
+      </div>
+      <dl class="kpis"><div><dt>Entries</dt><dd id="total"></dd></div><div><dt>Credits</dt><dd id="credits"></dd></div><div><dt>Average credits</dt><dd id="average"></dd></div></dl>
+      <h3>Credits by entry</h3>
+      <div id="chart" aria-label="Interactive credits chart"></div>
+      <p id="chart-detail" role="status">Select a bar to see its credits.</p>
+      <table>
+        <caption>Studio entries</caption>
+        <thead><tr><th>Studio</th><th>Zone</th><th>Period</th><th><button id="sort">Sort credits</button></th></tr></thead>
+        <tbody id="entries"></tbody>
+      </table>
+      <p id="empty" role="status" hidden>No entries for these filters.</p>
+    </section>
+    <section id="segments" hidden>
+      <h2>Segment settings</h2>
+      <form id="segment-form">
+        <label for="segment-name">Label</label><input id="segment-name" required maxlength="30">
+        <label for="threshold">Credit threshold</label><input id="threshold" type="number" required min="1" max="200">
+        <button>Save segment</button>
+      </form>
+      <p id="segment-status" role="status"></p>
+      <ul id="segment-list"></ul>
+    </section>
+  </main>
+</body>
+</html>

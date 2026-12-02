@@ -1,0 +1,15 @@
+apiVersion: 1
+datasources:
+  - name: Mica Database
+    uid: mica-db
+    type: grafana-postgresql-datasource
+    url: database:5432
+    user: mica_demo
+    jsonData:
+      database: mica_demo
+      sslmode: disable
+      postgresVersion: 1700
+    secureJsonData:
+      password: mica_local_example
+    isDefault: true
+    editable: false

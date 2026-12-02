@@ -33,7 +33,7 @@ def test_payment_page_bankwire():
     usernameInputField = WebDriverWait(driver,4).until(EC.presence_of_element_located((By.ID , "email")))
     usernameInputField.click()
     usernameInputField.send_keys("movilianu" + "@" + "gmail.com")
-    driver.find_element_by_id("passwd").send_keys("Test123!")
+    driver.find_element_by_id("passwd").send_keys(config.password)
         # Clicking the log in button
     signInButton = driver.find_element_by_name("SubmitLogin")
     signInButton.click()

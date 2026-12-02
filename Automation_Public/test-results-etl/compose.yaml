@@ -1,0 +1,36 @@
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: mica_demo
+      POSTGRES_USER: mica_demo
+      POSTGRES_PASSWORD: mica_local_example
+    volumes:
+      - mica_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "mica_demo", "-d", "mica_demo"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  importer:
+    build: .
+    environment:
+      MICA_DATABASE_URL: postgresql+psycopg://mica_demo:mica_local_example@database/mica_demo
+    depends_on:
+      database:
+        condition: service_healthy
+  grafana:
+    image: grafana/grafana:12.3.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: mica_dashboard_example
+    ports:
+      - "127.0.0.1:3300:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      importer:
+        condition: service_completed_successfully
+volumes:
+  mica_data:

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample order · Studio Analytics</title>
+  <link rel="stylesheet" href="styles.css"><script src="checkout.js" defer></script>
+</head>
+<body>
+  <main>
+    <a href="index.html">Dashboard</a>
+    <h1>Sample order</h1>
+    <form id="checkout">
+      <section data-step="0"><h2>Sign in</h2><label for="alias">Demo alias</label><input id="alias" required maxlength="30"></section>
+      <section data-step="1" hidden><h2>Address</h2><label for="destination">Fictional studio</label><select id="destination"><option value="">Choose a site</option><option>Glasshouse studio</option><option>Clay annex</option></select></section>
+      <section data-step="2" hidden><h2>Delivery</h2><label for="delivery">Sample delivery</label><select id="delivery"><option>Studio pickup</option><option>Workshop drop-off</option></select></section>
+      <section data-step="3" hidden><h2>Payment</h2><label for="payment">Demo credit</label><select id="payment"><option>Workshop voucher</option><option>Exhibition voucher</option></select></section>
+      <section data-step="4" hidden><h2>Summary</h2><dl id="summary"></dl></section>
+      <p id="order-status" role="status"></p>
+      <button id="previous" type="button" hidden>Back</button>
+      <button id="next">Continue</button>
+    </form>
+  </main>
+</body>
+</html>

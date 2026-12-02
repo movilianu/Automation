@@ -1,0 +1,19 @@
+{
+  "name": "mobile-transfer-automation",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "wdio run ./wdio.conf.js",
+    "test:android": "wdio run ./config/android.conf.js",
+    "test:ios": "wdio run ./config/ios.conf.js",
+    "test:api": "node --test test/api.test.mjs"
+  },
+  "devDependencies": {
+    "@wdio/cli": "^9.0.0",
+    "@wdio/local-runner": "^9.0.0",
+    "@wdio/mocha-framework": "^9.0.0",
+    "@wdio/spec-reporter": "^9.0.0"
+  }
+}

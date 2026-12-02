@@ -1,3 +1,5 @@
-url = "www.automationpractice.com/"
-username = "movilianu@gmail.com"
-password = "Test123!"
+import os
+
+url = os.environ.get("DEMO_CHECKOUT_URL", "")
+username = os.environ.get("DEMO_CHECKOUT_USERNAME", "")
+password = os.environ.get("DEMO_CHECKOUT_PASSWORD", "")

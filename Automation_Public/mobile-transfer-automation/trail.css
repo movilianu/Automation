@@ -1,0 +1,6 @@
+body { margin: 0; background: #edf2e8; color: #23392b; font: 1rem system-ui, sans-serif; }
+main { max-width: 42rem; padding: 1rem; margin: auto; }
+nav, form, article, #details, #saved-data > div { background: white; border: 1px solid #c7d7ca; border-radius: .5rem; padding: .8rem; margin-block: .6rem; }
+button, select, input { font: inherit; margin: .2rem; padding: .55rem; }
+button { color: white; background: #315942; border: 0; border-radius: .3rem; }
+label { display: block; }

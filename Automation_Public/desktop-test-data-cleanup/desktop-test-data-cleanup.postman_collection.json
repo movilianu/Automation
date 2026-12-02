@@ -1,0 +1,152 @@
+{
+  "info": {
+    "name": "Desktop Test Data Cleanup",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8766"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create profile",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/atelier/workspaces/citrine/profiles",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"label\":\"Porcelain Jay\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const profile = pm.response.json();",
+              "pm.test(\"Creates a profile\", () => {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "pm.collectionVariables.set('profile', profile.id);",
+              "pm.collectionVariables.set('revision', profile.revision);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Preview profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/atelier/workspaces/citrine/profiles/{{profile}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Returns three specimens\", () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().records.specimens).to.have.lengthOf(3);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clear specimens",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/atelier/workspaces/citrine/profiles/{{profile}}/sweep",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"category\":\"specimens\",\"revision\":{{revision}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const result = pm.response.json();",
+              "pm.test(\"Clears three specimens\", () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(result.changes).to.have.lengthOf(3);",
+              "});",
+              "pm.collectionVariables.set('revision', result.revision);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clear remaining groups",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/atelier/workspaces/citrine/profiles/{{profile}}/sweep",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"category\":\"all\",\"revision\":{{revision}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Clears five remaining records\", () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().changes).to.have.lengthOf(5);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Remove profile",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/atelier/workspaces/citrine/profiles/{{profile}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Removes the profile\", () => {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

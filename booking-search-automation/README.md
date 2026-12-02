@@ -4,4 +4,4 @@ Archived Python practice examples for destination search, result navigation and 
 
 Start with `test_Edinburgh_only_search.py` for the shortest example. Some examples use older browser-driver APIs. If you adapt a login example to a disposable demo account, set `BOOKING_DEMO_USERNAME` and `BOOKING_DEMO_PASSWORD` in your shell.
 
-For a reproducible local browser test, use the [Selenium web automation project](../../../Automation_Public/selenium-web-automation/README.md).
+For a reproducible local browser test, use the [Selenium web automation project](../selenium-web-automation/README.md).
